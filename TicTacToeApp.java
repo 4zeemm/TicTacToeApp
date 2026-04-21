@@ -1,48 +1,45 @@
-public class TicTacToe {
-    
-    // 2D Array to represent the board
-    private char[][] board;
-    private static final int BOARD_SIZE = 3;
-    private static final char EMPTY_CELL = '-';
-    
-    // Constructor to initialize the board
-    public TicTacToe() {
-        board = new char[BOARD_SIZE][BOARD_SIZE];
-        initializeBoard();
-    }
-    
-    // Initialize all cells with empty symbol
-    private void initializeBoard() {
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int col = 0; col < BOARD_SIZE; col++) {
-                board[row][col] = EMPTY_CELL;
-            }
-        }
-    }
-    
-    // Print the board in a readable format
-    private void displayBoard() {
-        System.out.println("=== Tic-Tac-Toe Board ===\n");
-        for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int col = 0; col < BOARD_SIZE; col++) {
-                System.out.print(board[row][col]);
-                if (col < BOARD_SIZE - 1) {
-                    System.out.print(" ");
-                }
-            }
-            System.out.println();
-        }
-        System.out.println();
-    }
-    
-    // Main method - entry point of the program
+public class TicTacToeValidation {
+
+    // A 3x3 board representing the game state
+    // '-' represents an empty cell
+    private static char[][] board = {
+        {'-', '-', '-'},
+        {'-', 'X', '-'}, // Example: Center is already taken
+        {'-', '-', '-'}
+    };
+
     public static void main(String[] args) {
-        // Create and initialize the board
-        TicTacToe game = new TicTacToe();
-        
-        // Display the empty board
-        game.displayBoard();
-        
-        System.out.println("Game board is ready! Let's play Tic-Tac-Toe!");
+        // Test Case 1: Valid Move
+        validateMove(0, 0); 
+
+        // Test Case 2: Out of Bounds
+        validateMove(3, 1); 
+
+        // Test Case 3: Cell Already Taken
+        validateMove(1, 1); 
+    }
+
+    /**
+     * UC5: Validate User Move
+     * Ensures indices are within 0-2 and the target cell is empty.
+     */
+    public static boolean validateMove(int row, int col) {
+        System.out.println("Checking move at: [" + row + "][" + col + "]");
+
+        // 1. Boundary Checking (0-2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Rejected: Move is out of bounds!");
+            return false;
+        }
+
+        // 2. Conditional Logic: Check if cell is empty
+        if (board[row][col] != '-') {
+            System.out.println("Rejected: This cell is already occupied!");
+            return false;
+        }
+
+        // If both checks pass
+        System.out.println("Accepted: Move is valid.");
+        return true;
     }
 }
